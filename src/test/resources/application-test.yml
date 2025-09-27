@@ -1,0 +1,56 @@
+# Test Configuration
+spring:
+  application:
+    name: iot-security-hackathon-test
+
+  # In-memory database for testing
+  datasource:
+    url:
+    driver-class-name:
+    username:
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+  sql:
+    init:
+      mode: never  # Don't load data.sql in tests
+
+# Security Configuration for Tests
+security:
+  jwt:
+    secret-key: TEST_JWT_SECRET_KEY_FOR_UNIT_TESTS_ONLY_NOT_FOR_PRODUCTION_USE_MINIMUM_256_BITS
+    expiration-time: 3600000
+    refresh-token:
+      expiration-time: 7200000
+
+  rate-limiting:
+    enabled: true
+    max-requests: 100
+    time-window-minutes: 1
+
+# Notification Configuration for Tests (disabled)
+notification:
+  telegram:
+    enabled: false
+    bot-token: test-token
+    chat-id: test-chat-id
+  slack:
+    enabled: false
+    webhook-url: https://test-webhook.com
+
+# Logging Configuration for Tests
+logging:
+  level:
+    com.iotsecurity: INFO
+    org.springframework.security: WARN
+    org.springframework.web: WARN
+    org.hibernate.SQL: ERROR
+    org.hibernate.type.descriptor.sql.BasicBinder: ERROR
+    root: WARN
